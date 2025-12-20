@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Link } from "react-router-dom"
-import { NavLink } from "react-router-dom"
+import { NavLink } from "react-router-dom" 
 
 
 export default function Header() {
@@ -60,7 +60,7 @@ export default function Header() {
           {[
             { name: "Home", path: "/" },
             { name: "About Us", path: "/about" },
-            { name: "Sustainability", path: "/sustainability" },
+            { name: "Sustainability", path: "/sustain" },
             { name: "Contact Us", path: "/contact" },
           ].map((item) => (
             <li key={item.name}>

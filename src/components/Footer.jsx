@@ -23,7 +23,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-6 text-sm leading-relaxed text-gray-400 max-w-sm">
-            Forged from fire. Built to dominate.  
+            Forged from fire. Built to dominate.
             MELTRAX redefines aluminium recycling through power,
             precision, and circular innovation.
           </p>
@@ -83,17 +83,37 @@ export default function Footer() {
           </p>
 
           <div className="flex gap-4 mt-6">
-            {["X", "IG", "IN"].map((icon) => (
-              <div
-                key={icon}
-                className="w-10 h-10 flex items-center justify-center
-                border border-white/10 rounded-full
-                hover:border-[#00e5ff] hover:text-[#00e5ff]
-                transition-all duration-300 cursor-pointer"
-              >
-                {icon}
-              </div>
-            ))}
+            {[
+              { label: "X", href: "https://x.com/meltrax", external: true },
+              { label: "🔐", href: "/secretcode", external: false },
+              { label: "IN", href: "https://linkedin.com/company/meltrax", external: true },
+            ].map((item) =>
+              item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 flex items-center justify-center
+          border border-white/10 rounded-full
+          hover:border-[#00e5ff] hover:text-[#00e5ff]
+          transition-all duration-300"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className="w-10 h-10 flex items-center justify-center
+          border border-white/10 rounded-full
+          hover:border-[#00e5ff] hover:text-[#00e5ff]
+          transition-all duration-300"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
       </div>

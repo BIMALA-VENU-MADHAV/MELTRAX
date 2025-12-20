@@ -14,3 +14,38 @@
 .animate-spin-reverse-slow {
   animation: spinReverseSlow 90s linear infinite;
 }
+
+ @keyframes aura-pulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+}
+
+.aura-pulse {
+  animation: aura-pulse 6s ease-in-out infinite;
+}
+
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.screen-enter {
+  animation: screen-enter 0.35s ease-out both;
+}
