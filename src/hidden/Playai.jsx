@@ -14,7 +14,7 @@ const WIN_PATTERNS = [
 
 const DIFFICULTIES = ["Easy", "Normal", "Hard"];
 
-export default function TicTacToeAI() {
+export default function Playai() {
   const [board, setBoard] = useState(Array(9).fill(null));
   const [playerTurn, setPlayerTurn] = useState(true);
   const [difficulty, setDifficulty] = useState("Hard");
@@ -24,6 +24,7 @@ export default function TicTacToeAI() {
   const winner = getWinner(board);
   const isDraw = board.every(Boolean) && !winner;
 
+  // AI move
   useEffect(() => {
     if (!playerTurn && !winner) {
       const move = getAIMove(board, difficulty);
@@ -40,7 +41,7 @@ export default function TicTacToeAI() {
   }
 
   function handleClick(index) {
-    if (!playerTurn) return;
+    if (!playerTurn || board[index] || winner) return;
     makeMove(index);
   }
 
@@ -55,13 +56,12 @@ export default function TicTacToeAI() {
       {/* Game Container */}
       <div className="relative w-full max-w-sm space-y-10">
 
-        {/* 🔊 Speaker Icon (RESPONSIVE & CONSISTENT) */}
+        {/* 🔊 Speaker Icon */}
         <button
           onClick={toggleMute}
           className="
             absolute top-4 right-4
             md:top-1/2 md:-right-14 md:-translate-y-1/2
-            z-50
             text-gray-400 hover:text-sky-400
             transition-all duration-200
             hover:drop-shadow-[0_0_10px_rgba(56,189,248,0.55)]
@@ -70,43 +70,15 @@ export default function TicTacToeAI() {
           aria-label="Toggle sound"
         >
           {muted ? (
-            // 🔇 Muted
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3 9v6h4l5 5V4L7 9H3z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <line
-                x1="16"
-                y1="8"
-                x2="22"
-                y2="16"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <line
-                x1="22"
-                y1="8"
-                x2="16"
-                y2="16"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
+              <path d="M3 9v6h4l5 5V4L7 9H3z" stroke="currentColor" strokeWidth="1.5" />
+              <line x1="16" y1="8" x2="22" y2="16" stroke="currentColor" strokeWidth="1.5" />
+              <line x1="22" y1="8" x2="16" y2="16" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           ) : (
-            // 🔊 Sound On
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3 9v6h4l5 5V4L7 9H3z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M16 8a5 5 0 010 8"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
+              <path d="M3 9v6h4l5 5V4L7 9H3z" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M16 8a5 5 0 010 8" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           )}
         </button>
@@ -172,11 +144,44 @@ export default function TicTacToeAI() {
             </button>
           ))}
         </div>
+
+        {/* Status + Reset */}
+        <div className="text-center space-y-4">
+          {winner ? (
+            <p className="text-sky-400 tracking-widest text-sm">
+              {winner.player} WINS
+            </p>
+          ) : isDraw ? (
+            <p className="text-gray-400 tracking-widest text-sm">
+              DRAW
+            </p>
+          ) : (
+            <p className="text-gray-400 tracking-widest text-sm">
+              TURN · {playerTurn ? "X" : "O"}
+            </p>
+          )}
+
+          <button
+            onClick={reset}
+            className="
+              text-xs tracking-[0.4em]
+              text-gray-400
+              hover:text-sky-400
+              transition-colors
+            "
+          >
+            RESET
+          </button>
+        </div>
+
       </div>
     </div>
   );
 }
 
+/* =====================
+   AI LOGIC
+===================== */
 
 function getAIMove(board, difficulty) {
   const empty = board
@@ -193,7 +198,7 @@ function getAIMove(board, difficulty) {
       : empty[Math.floor(Math.random() * empty.length)];
   }
 
-  return getBestMove(board); // Hard
+  return getBestMove(board);
 }
 
 function getBestMove(board) {
